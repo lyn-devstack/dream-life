@@ -1,0 +1,16 @@
+PLANNER.md
+estilos-planner.html
+referencias/
+.env
+.env.*
+datos-iniciales/
+node_modules/
+datos/frases.js
+datos/ejemplo.js
+
+# arneses de prueba locales
+_*.html
+
+# copias de seguridad de mis datos (nunca a GitHub)
+copias/
+dream-life-copia-*.json

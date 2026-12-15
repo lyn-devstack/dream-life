@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copia de seguridad · Dream Life</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#57142F;background:#FFF8F6}
+  button{font:600 16px system-ui,sans-serif;padding:12px 22px;border-radius:24px;border:0;background:#B5175B;color:#fff;cursor:pointer;min-height:44px}
+  button:disabled{opacity:.5}
+  table{border-collapse:collapse;margin:16px 0}td{padding:4px 16px 4px 0}
+  .s{color:#7a4a5c;font-size:14px}
+</style>
+</head>
+<body>
+<h1>Copia de seguridad</h1>
+<p class="s">Descarga todo lo que Dream Life tiene guardado en este navegador en un archivo. No se envía a ningún sitio.</p>
+<div id="resumen"></div>
+<button id="bajar" disabled>Descargar copia</button>
+<p id="estado" class="s" role="status"></p>
+<script>
+  const CLAVE = 'dream-life-ejemplo-v1';
+  const texto = localStorage.getItem(CLAVE);
+  const resumen = document.getElementById('resumen');
+  const boton = document.getElementById('bajar');
+  if (!texto) {
+    resumen.innerHTML = '<p><b>No hay datos de Dream Life en este navegador.</b> Abre esta página en el mismo navegador y con la misma dirección (http://127.0.0.1:8123) que usas para la app.</p>';
+  } else {
+    const s = JSON.parse(texto);
+    // Solo cuántos hay de cada cosa; el contenido no se muestra.
+    const regs = Object.values(s.registros || {}).reduce((t, x) => t + Object.keys(x).length, 0);
+    const filas = [
+      ['Versión de los datos', s.version], ['Hábitos', (s.habitos || []).length], ['Registros de hábitos', regs],
+      ['Tareas', (s.tareas || []).length], ['Citas', (s.citas || []).length], ['Metas', (s.metas || []).length],
+      ['Proyectos', (s.proyectos || []).length], ['Ideas', (s.ideas || []).length],
+      ['Frases', Object.values(s.frases || {}).reduce((t, x) => t + x.length, 0)], ['Mis fechas', (s.misFechas || []).length],
+    ];
+    resumen.innerHTML = '<table>' + filas.map(([a, b]) => `<tr><td>${a}</td><td><b>${b ?? '–'}</b></td></tr>`).join('') + '</table>';
+    boton.disabled = false;
+    boton.onclick = () => {
+      const fecha = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ clave: CLAVE, guardado: new Date().toISOString(), datos: s }, null, 2)], { type: 'application/json' }));
+      a.download = `dream-life-copia-${fecha}.json`;
+      a.click();
+      document.getElementById('estado').textContent = 'Copia descargada: ' + a.download;
+    };
+  }
+</script>
+</body>
+</html>
