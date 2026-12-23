@@ -5,7 +5,8 @@
 -- Reglas:
 --   * Cada tabla lleva user_id, que se rellena solo con el usuario de la sesión.
 --   * RLS activado: cada persona solo lee y escribe sus propias filas.
---   * Permisos solo para usuarios con sesión iniciada (rol authenticated). Nada para anon.
+--   * Permisos solo para usuarios con sesión iniciada (rol authenticated). Nada para anon,
+--     salvo la función ping() del final, que no toca ningún dato.
 --   * Al borrar un usuario se borran todos sus datos.
 --   * Los ids son texto, generados por la app (p. ej. 'h1', 't1734...'), únicos por usuario.
 
@@ -186,3 +187,22 @@ begin
          with check (user_id = (select auth.uid()))', t);
   end loop;
 end $$;
+
+-- ---------- Latido (para que Supabase no pause el proyecto) ----------
+-- GitHub Actions la llama cada 3 días con la clave pública (rol anon).
+-- No lee ni escribe ninguna tabla: solo devuelve 'ok'.
+-- Solo la puede ejecutar anon: se quita a todos los demás roles de la API.
+
+create or replace function public.ping()
+returns text
+language sql
+immutable
+security invoker
+set search_path = ''
+as $$ select 'ok'::text $$;
+
+revoke all on function public.ping() from public, authenticated, service_role;
+grant execute on function public.ping() to anon;
+
+-- Que la API vea la función nueva sin esperar.
+notify pgrst, 'reload schema';
