@@ -1,0 +1,14 @@
+{
+  "name": "Dream Life",
+  "short_name": "Dream Life",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "es",
+  "background_color": "#FBD0DA",
+  "theme_color": "#FFA3B2",
+  "icons": [
+    { "src": "assets/icono.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
