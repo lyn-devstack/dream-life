@@ -75,11 +75,11 @@ export function montarMetas(raiz) {
       <section class="cd" aria-labelledby="t-proy"><h2 id="t-proy">Proyectos</h2>
         ${ui.aviso ? `<p class="s nota" role="status">${esc(ui.aviso)}</p>` : ''}
         <div class="proy-cols">${cols}</div>
-        <form class="nueva" data-a="proyecto-nuevo"><label class="sr" for="pn">Nuevo proyecto</label><input id="pn" name="texto" maxlength="80" placeholder="Nuevo proyecto (va a Después)" autocomplete="off"><button class="sec" type="submit">Añadir</button></form>
+        <form class="nueva" data-a="proyecto-nuevo"><label class="sr" for="pn">Nuevo proyecto</label><input id="pn" name="texto" maxlength="80" placeholder="Nuevo proyecto" autocomplete="off"><button class="sec" type="submit">Añadir</button></form>
       </section>
       <section class="cd" aria-labelledby="t-ideas"><h2 id="t-ideas">Ideas</h2>
         <p class="s nota">Sin fecha y sin contador. Cuando una idea te llame, conviértela en tarea o en proyecto.</p>
-        ${ideas ? `<ul class="ideas">${ideas}</ul>` : '<p class="vacio">No hay ideas. Añádelas con el + de Hoy.</p>'}
+        ${ideas ? `<ul class="ideas">${ideas}</ul>` : '<p class="vacio">No hay ideas. Añádelas con el +.</p>'}
         ${lleno && ideas ? '<p class="s nota">Hoy ya tienes 3 cosas: si la conviertes en tarea, irá a Pendientes, en Agenda.</p>' : ''}
       </section>`;
   }

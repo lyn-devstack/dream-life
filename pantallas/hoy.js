@@ -1,5 +1,5 @@
 import * as E from '../estado.js';
-import { hoy, sumar, diasEntre, fechaLarga, fechaCorta } from '../util/fechas.js';
+import { hoy, sumar, diasEntre } from '../util/fechas.js';
 
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const plural = (n, a, b) => `${n} ${n === 1 ? a : b}`;
@@ -24,7 +24,6 @@ export function montarHoy(raiz, { estilo }) {
         </div>
       </div>
       <div class="hoy-der">
-        <section class="cd" id="h-age"></section>
         <section class="cd" id="h-tar"></section>
       </div>
     </div>
@@ -181,21 +180,6 @@ export function montarHoy(raiz, { estilo }) {
       <p class="tar-pie"><a class="enlace" href="#agenda">Ver Pendientes</a></p>`;
   }
 
-  // ---------- Agenda de hoy ----------
-  function pintarAgenda() {
-    const d = D(), f = fecha();
-    const orden = (a, b) => (a.fecha + (a.hora || '')).localeCompare(b.fecha + (b.hora || ''));
-    const deHoy = d.citas.filter((c) => c.fecha === f).sort(orden);
-    const proximas = [
-      ...d.citas.filter((c) => c.fecha > f).map((c) => ({ fecha: c.fecha, hora: c.hora, titulo: c.titulo })),
-      ...d.metas.filter((m) => !m.hecha && m.precision === 'dia' && m.fecha > f).map((m) => ({ fecha: m.fecha, hora: m.hora, titulo: m.nombre })),
-    ].sort(orden).slice(0, 3);
-    const fila = (c, hoyMismo) => `<div class="ag"><p class="k">${hoyMismo ? '' : `${esc(fechaCorta(c.fecha))}${c.hora ? ', ' : ''}`}${c.hora || (hoyMismo ? 'Todo el día' : '')}</p><p>${esc(c.titulo)}</p></div>`;
-    $('h-age').innerHTML = `<h2>Mi agenda de hoy</h2><p class="s">${esc(fechaLarga(f))}</p>
-      ${deHoy.length ? deHoy.map((c) => fila(c, true)).join('') : '<p class="vacio">Hoy no tienes citas.</p>'}
-      ${proximas.length ? `<p class="k sub">Próximamente</p>${proximas.map((c) => fila(c, false)).join('')}` : ''}`;
-  }
-
   // ---------- Lo que me falta esta semana ----------
   function pintarFalta() {
     const d = D(), f = fecha();
@@ -229,7 +213,7 @@ export function montarHoy(raiz, { estilo }) {
   }
   dlg().addEventListener('close', () => { ui.dlg = null; ui.borrar = null; });
 
-  function pintarTodo() { E.repasarDia(fecha()); pintarHero(); pintarImportante(); pintarHabitos(); pintarTareas(); pintarAgenda(); pintarFalta(); if (ui.dlg) pintarDialogo(); }
+  function pintarTodo() { E.repasarDia(fecha()); pintarHero(); pintarImportante(); pintarHabitos(); pintarTareas(); pintarFalta(); if (ui.dlg) pintarDialogo(); }
 
   // ---------- Acciones (un toque) ----------
   raiz.addEventListener('click', (e) => {

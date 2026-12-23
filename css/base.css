@@ -94,8 +94,7 @@ nav a:hover:not([aria-current]){background:rgba(255,255,255,.35)}
 .nueva{display:flex;gap:8px;margin-top:10px}
 .nueva input{flex:1;min-width:0;min-height:44px;border-radius:24px;border:1px solid var(--l);background:var(--c);color:var(--t);padding:0 16px;font:400 16px Mulish,system-ui,sans-serif}
 
-/* Agenda y falta */
-.ag{padding:11px 0;border-bottom:1px solid var(--l)}.ag p:last-child{font-weight:600}
+/* Lo que me falta */
 .falta li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--l)}
 
 /* Frase */
@@ -142,41 +141,42 @@ html:not([data-modo=nube]) [data-solo-nube]{display:none}
 .pend{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-bottom:1px solid var(--l)}
 .pend-txt{font-weight:600;overflow-wrap:anywhere}.pend .nueva{margin-top:0}
 .etiq{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;background:var(--tr);color:var(--g);vertical-align:2px}
-/* Agenda */
-.ag-barra{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-bottom:16px}.ag-barra .chips{padding:0}
-.ag-nav{display:flex;align-items:center;gap:10px}.ag-titulo{margin:0;font-size:27px;min-width:0}.ag-titulo::first-letter{text-transform:uppercase}
-.redondo{width:44px;height:44px;padding:0;border-radius:50%;font-size:22px;line-height:1;background:var(--c)}
+/* Agenda: el calendario de Mis fechas */
 .agenda{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:20px;align-items:start}
 .ag-princ,.ag-lado{display:flex;flex-direction:column;gap:20px;min-width:0}
-.ag-vista{padding:14px}
-.sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.sem-dia{border:1px solid var(--l);border-radius:14px;min-height:340px;padding:6px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.sem-dia.hoy{background:var(--tr)}.sem-dia.sel{border:2px solid var(--g);padding:5px}
-.sem-cab{border:0;border-radius:10px;padding:4px;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:0;width:100%;font-weight:600}
-.sem-cab span{font-size:13px;color:var(--s)}.sem-cab b{font:500 24px var(--titulos)}
-.sem-dia ul{display:flex;flex-direction:column;gap:6px;font-size:14px}.sem-dia li{overflow-wrap:anywhere}
-.it-cita{background:var(--c);border-left:3px solid var(--g);padding:4px 6px;border-radius:6px}.it-meta{font-weight:700;color:var(--g)}
-.mf-fila{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;min-height:0}
-.mf-ico{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:13px;background:var(--c);box-shadow:inset 0 0 0 2px var(--tc)}
-.mf-ico.tenue{opacity:.4}.mf-ico.grande{width:38px;height:38px;font-size:20px;flex:none}
+.ag-mes{padding:14px}
+.ag-barra{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.ag-titulo{flex:1;min-width:0;margin:0;text-align:center;font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ag-titulo::first-letter{text-transform:uppercase}
+/* Flechas pequeñas a la vista; la zona táctil sigue siendo de 44 px */
+.nav-btn{position:relative;flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;font-size:20px;line-height:1;border-color:var(--l);background:var(--c);color:var(--g)}
+.nav-btn::after,.ag-hoy::after{content:"";position:absolute;inset:-4px}
+.ag-hoy{position:relative;flex:none;min-height:36px;padding:2px 14px;margin-left:4px}
+.ag-hoy:disabled{opacity:.4}
 .mes-cab,.mes-rejilla{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .mes-cab span{text-align:center;font-size:13px;font-weight:600;color:var(--s);padding-bottom:4px}
-.mes-dia{min-height:104px;border-radius:12px;padding:6px;border:1px solid var(--l);display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;font-weight:400;min-width:0;background:transparent}
-.mes-dia b{font-size:15px}.mes-dia.fuera{opacity:.45}.mes-dia.hoy{background:var(--tr)}.mes-dia.sel{border:2px solid var(--g);padding:5px}
-.mes-dia .mf-fila{justify-content:flex-start}.mes-txt{display:flex;flex-direction:column;font-size:12px;line-height:1.3;min-width:0}
-.mes-txt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.punto{display:none}
-.ag-lista{display:flex;flex-direction:column}
-.ag-it{display:flex;flex-direction:column;padding:9px 0;border-bottom:1px solid var(--l);position:relative}
-.ag-it b{font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.borrar-cita{position:absolute;right:0;top:4px}
-.sin-pad{padding:0}.mf-chip{border-color:var(--tc)}.mf-chip[aria-pressed=true]{background:var(--tr);color:var(--t);border:2px solid var(--tc)}
-.mf-chip[aria-pressed=true]::after{content:" ✓";font-weight:700}
-.cita-form{display:flex;flex-direction:column;gap:8px}.cita-form .fila-in .campo{flex:1}
-.mas-det summary{cursor:pointer;color:var(--g);font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center}
+.mes-dia{min-height:76px;border-radius:12px;padding:6px 4px;border:1px solid var(--l);display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:400;min-width:0;background:transparent}
+.mes-dia b{font-size:15px;font-weight:600;line-height:1.2}.mes-dia.fuera{opacity:.4}.mes-dia.hoy{background:var(--tr)}
+.mes-dia.hoy b{color:var(--g)}.mes-dia.sel{border:2px solid var(--g);padding:5px 3px}
+.mf-fila{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.mf-ico{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:14px;line-height:1;background:var(--c);box-shadow:inset 0 0 0 2px var(--tc);flex:none}
+.mf-ico.tenue{opacity:.4}.mf-ico.grande{width:44px;height:44px;font-size:22px}
+/* El día elegido: un botón por tipo, se apunta con un toque */
+.ag-dia h2{font-size:24px;margin-bottom:10px}.ag-dia h2::first-letter{text-transform:uppercase}
+.mf-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.mf-chip{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 14px 6px 8px;border-radius:16px;border:1px solid var(--tc);text-align:left;font-weight:600}
+.mf-chip[aria-pressed=true]{background:var(--tr);border-width:2px;padding-left:7px}
+.mf-chip[aria-pressed=true]::after{content:"✓";margin-left:auto;font-weight:700;color:var(--g)}
+/* Fichas de cada tipo */
+.fichas{display:flex;flex-direction:column}
+.ficha-t{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--l)}
+.ficha-txt{flex:1;min-width:0}.ficha-txt h3{margin:0 0 2px;font:500 21px/1.2 var(--titulos)}.ficha-txt p{overflow-wrap:anywhere}
+.ficha-txt .enlace-btn{padding:0;min-height:40px}
+.hist{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;padding-bottom:4px}
+.mas-det summary{cursor:pointer;color:var(--g);font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
 .mas-det[open]{display:flex;flex-direction:column;gap:8px}
-.tipos-f{display:flex;flex-direction:column}.tipo-f{padding:10px 0;border-bottom:1px solid var(--l)}
-.tf-fila{display:flex;align-items:center;gap:10px}.tf-nom{flex:1;min-width:0;display:flex;flex-direction:column}
-.ficha{margin:10px 0 0 48px}.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 8px}.ficha dt{font-weight:600;font-size:14px}.ficha dd{margin:0;font-size:14px}
-.hist{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.tipos-f{display:flex;flex-direction:column}
+.tf-fila{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--l);padding:2px 0}.tf-nom{flex:1;min-width:0;font-weight:600}
+.tf-form{flex-wrap:wrap}.tf-form .campo:first-of-type{flex:1 1 180px}
 .icono-in{width:72px;flex:none!important;text-align:center;padding:0 8px}.color-in{width:48px;height:44px;padding:2px;border:1px solid var(--l);border-radius:12px;background:var(--c);flex:none}
 /* Metas */
 main>.cd+.cd{margin-top:20px}
@@ -246,37 +246,49 @@ main>.cd+.cd{margin-top:20px}
 .cal .cal-tot{width:auto;padding-left:8px;font-weight:600;color:var(--s);text-align:left;white-space:nowrap}
 @media(max-width:1100px){.hoy{grid-template-columns:minmax(0,1fr)}.voy-par{grid-template-columns:minmax(0,1fr)}
   /* Agenda en una columna: calendario, el día elegido, Pendientes y Mis fechas */
-  .agenda{display:flex;flex-direction:column}.ag-princ,.ag-lado{display:contents}
-  .ag-vista{order:0}#ag-dia{order:1}#ag-pend{order:2}#ag-mf{order:3}}
+  .agenda{display:flex;flex-direction:column;align-items:stretch}.ag-princ,.ag-lado{display:contents}
+  #ag-mes{order:0}#ag-dia{order:1}#ag-mf{order:2}#ag-pend{order:3}}
 @media(max-width:860px){
-  .w{grid-template-columns:minmax(0,1fr);padding:10px 12px calc(150px + env(safe-area-inset-bottom));gap:10px}
+  /* Abajo queda sitio para la barra (con el + dentro): nada se queda tapado al llegar al final */
+  html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .w{grid-template-columns:minmax(0,1fr);padding:10px 12px calc(96px + env(safe-area-inset-bottom));gap:10px}
   .logo{display:none}
-  .mas-global{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));width:56px;height:56px;margin:0;padding:0;border-radius:50%;justify-content:center;box-shadow:0 6px 16px rgba(87,20,47,.3)}
+  /* El + va en el centro de la barra, no flotando encima del contenido */
+  .mas-global{order:3;flex:none;width:48px;height:48px;min-height:48px;margin:0 2px;padding:0;border-radius:50%;justify-content:center}
   .mas-global .mas-txt{display:none}
-  .aviso{bottom:calc(140px + env(safe-area-inset-bottom))}
+  .aviso{bottom:calc(80px + env(safe-area-inset-bottom))}
   .proy-cols{grid-template-columns:minmax(0,1fr)}
-  nav{position:fixed;left:0;right:0;bottom:0;z-index:2;flex-direction:row;justify-content:space-around;background:var(--c);padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--l)}
-  nav a{padding:10px 12px;font-size:14px;text-align:center}
+  /* Proyectos en una fila: nombre a la izquierda, botones a la derecha (pasan abajo si no caben) */
+  .proyecto{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;padding:6px 8px 6px 14px}
+  .proyecto p{flex:1 1 90px;font-weight:600}.proyecto .botones{gap:6px}.proyecto .chico{min-height:40px;padding:4px 12px}
+  .col-proy ul{gap:6px}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:2;flex-direction:row;align-items:center;gap:2px;background:var(--c);padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--l)}
+  nav a{flex:1;min-width:0;padding:10px 2px;font-size:14px;text-align:center;white-space:nowrap}
+  nav a:nth-of-type(1){order:1}nav a:nth-of-type(2){order:2}nav a:nth-of-type(3){order:4}nav a:nth-of-type(4){order:5}
   .hero{min-height:0}
   .hero-txt{max-width:none;min-height:0;padding:12px 136px 12px 16px;gap:2px}
-  .hero h1{font-size:26px}.hero-frase{font-size:15px}.hero-cuenta{font-size:13px}
+  .hero h1{font-size:27px}.hero-frase{font-size:18px}.hero-cuenta{font-size:14px}
   .hero-zona{left:auto;width:130px}
   .menu-disc summary{width:32px;height:32px;font-size:16px}.menu-lista{top:34px}
-  /* Una sola columna: agenda, qué tengo que hacer, qué me falta, hábitos */
+  /* Una sola columna: lo importante, los hábitos (lo que más se toca), tareas y lo que me falta */
   .hoy{display:flex;flex-direction:column;align-items:stretch;gap:12px}
   .hoy-centro,.hoy-der,.hoy-fila{display:contents}
-  #h-hero{order:0}#h-age{order:1}#h-imp{order:2}#h-tar{order:3}#h-fal{order:4}#h-hab{order:5}
-  /* Agenda en el iPhone: semana como lista de días, mes con puntos */
-  .ag-titulo{font-size:21px}.ag-barra{gap:8px}
-  .sem{grid-template-columns:minmax(0,1fr)}
-  .sem-dia{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:flex-start}.sem-cab{width:56px;flex:none}
-  .sem-dia ul{flex:1;min-width:0;padding-top:4px}.sem-dia .mf-fila{order:3;width:100%;justify-content:flex-start;padding-left:62px}
-  .mes-dia{min-height:52px;padding:4px;align-items:center;border-radius:10px}.mes-dia.sel{padding:3px}
-  .mes-txt{display:none}.mes-dia .mf-fila{justify-content:center}.mes-dia .mf-ico{width:16px;height:16px;font-size:10px}
-  .punto{display:block;width:6px;height:6px;border-radius:50%;background:var(--g)}
-  .ag-vista{padding:8px}
+  #h-hero{order:0}#h-imp{order:1}#h-hab{order:2}#h-tar{order:3}#h-fal{order:4}
+  /* Agenda en el iPhone: el mes a todo el ancho, con los iconos de Mis fechas */
+  .ag-mes{padding:10px 8px}.ag-titulo{font-size:21px}
+  .mes-cab,.mes-rejilla{gap:3px}
+  .mes-dia{min-height:60px;padding:4px 1px;gap:2px;border-radius:10px}.mes-dia.sel{padding:3px 0}
+  .mes-dia .mf-ico{width:19px;height:19px;font-size:11px;box-shadow:inset 0 0 0 1.5px var(--tc)}
+  .mf-chips{grid-template-columns:minmax(0,1fr)}
   .paradas{flex-wrap:wrap;row-gap:14px;overflow:visible}.parada{flex:0 0 20%}.parada:nth-child(5n+1)::before{display:none}
   .grafica .col:nth-child(even):not(.actual) .eje{visibility:hidden}
+  /* Calendario de 8 semanas a todo el ancho: columnas iguales, la de la semana y el total fijas */
+  .cals{grid-template-columns:minmax(0,1fr)}
+  .cal{width:100%;table-layout:fixed;border-spacing:3px}
+  .cal thead th:first-child{width:50px}.cal thead th:last-child{width:34px}
+  .cal td{width:auto;height:30px}.cal .cal-tot{padding-left:2px;text-align:right}
+  /* Nada por debajo de 13 px en el iPhone */
+  .dia,.p-dato,.grafica .eje,.etiq{font-size:13px}
   .imp-fila .grande{font-size:25px}.imp-fila .go,.imp-fila .botones{width:100%}.imp-fila .go{justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
